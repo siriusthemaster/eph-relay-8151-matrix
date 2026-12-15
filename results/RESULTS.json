@@ -1,0 +1,96 @@
+{
+ "rpc": "https://rpc.hegota-devnet-0.ethpandaops.io",
+ "chainId": "705632405",
+ "clientVersion": "erigon/3.10.0-dev-d9af3c5e/linux-amd64/go1.27.5",
+ "block": 6646,
+ "blockHash": "0x2bca22a7be17fe49de802ce67adf8483162db0787db8a66fa8b53fa8613f1495",
+ "cells": {
+  "PERMIT|EOA": "settles",
+  "PERMIT|7702 0xef0100": "settles",
+  "PERMIT|7851 0xef0101": "reverts: SignerCodeRestricted",
+  "PERMIT|smart account": "reverts: SignerCodeRestricted",
+  "PERMIT2|EOA": "settles",
+  "PERMIT2|7702 0xef0100": "reverts: empty data",
+  "PERMIT2|7851 0xef0101": "reverts: SignerCodeRestricted",
+  "PERMIT2|smart account": "reverts: SignerCodeRestricted",
+  "DELEGATE|EOA": "reverts: empty data",
+  "DELEGATE|7702 0xef0100": "settles",
+  "DELEGATE|7851 0xef0101": "reverts: SignerCodeRestricted",
+  "DELEGATE|smart account": "reverts: SignerCodeRestricted"
+ },
+ "supp": {
+  "PERMIT": "settles",
+  "PERMIT2": "settles"
+ },
+ "vouchRows": [
+  [
+   "vouch(withdrawal sig, permit sig), then PERMIT withdraw",
+   "settles"
+  ],
+  [
+   "control: vouch only the permit sig, then PERMIT withdraw",
+   "reverts: SignerCodeRestricted"
+  ],
+  [
+   "control: vouch only the withdrawal sig, then PERMIT withdraw",
+   "reverts: TransferFailed"
+  ],
+  [
+   "control: vouch authorized by a key the account does not accept",
+   "reverts: InvalidVouchAuthorization"
+  ],
+  [
+   "control: vouch with an expired deadline",
+   "reverts: VouchAuthorizationExpired"
+  ],
+  [
+   "extra: vouch(withdrawal sig), then PERMIT2 with the wallet's ERC-1271 signature",
+   "settles"
+  ]
+ ],
+ "probeRows": [
+  {
+   "state": "EOA",
+   "cls": "empty",
+   "predicted": true,
+   "onClient": true,
+   "rec": "stealth address"
+  },
+  {
+   "state": "7702 0xef0100",
+   "cls": "delegated-ecdsa-enabled",
+   "predicted": true,
+   "onClient": true,
+   "rec": "stealth address"
+  },
+  {
+   "state": "7851 0xef0101",
+   "cls": "delegated-ecdsa-disabled",
+   "predicted": false,
+   "onClient": false,
+   "rec": "0x0000000000000000000000000000000000000000"
+  },
+  {
+   "state": "smart account",
+   "cls": "contract",
+   "predicted": false,
+   "onClient": false,
+   "rec": "0x0000000000000000000000000000000000000000"
+  }
+ ],
+ "local": {
+  "PERMIT|EOA": "settles",
+  "PERMIT|7702 0xef0100": "settles",
+  "PERMIT|7851 0xef0101": "reverts: SignerCodeRestricted",
+  "PERMIT|smart account": "reverts: SignerCodeRestricted",
+  "PERMIT2|EOA": "settles",
+  "PERMIT2|7702 0xef0100": "reverts: empty data",
+  "PERMIT2|7851 0xef0101": "reverts: SignerCodeRestricted",
+  "PERMIT2|smart account": "reverts: SignerCodeRestricted",
+  "DELEGATE|EOA": "reverts: empty data",
+  "DELEGATE|7702 0xef0100": "settles",
+  "DELEGATE|7851 0xef0101": "reverts: SignerCodeRestricted",
+  "DELEGATE|smart account": "reverts: SignerCodeRestricted"
+ },
+ "diffs": []
+}
